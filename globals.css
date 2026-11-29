@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: #0d2620;
+  }
+
+  body {
+    @apply bg-mask font-sans text-silk antialiased;
+    /* Faint board grid. Flat lines only, nothing that shines. */
+    background-image:
+      linear-gradient(to right, rgba(37, 86, 74, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 86, 74, 0.22) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+
+  /* Hard rule: no rounded corners anywhere, including third-party defaults. */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  ::selection {
+    background: #e0b84e;
+    color: #07171a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e0b84e;
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07171a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #25564a;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center border-2 border-gold bg-gold px-5 py-3 font-display text-xl font-bold tracking-wide text-deep transition-colors hover:bg-transparent hover:text-gold disabled:border-trace disabled:bg-transparent disabled:text-dim;
+  }
+  .btn:disabled {
+    pointer-events: none;
+  }
+  .btn-ghost {
+    @apply border-trace bg-transparent text-silk hover:border-silk hover:bg-silk hover:text-deep;
+  }
+  .btn-danger {
+    @apply border-fault bg-fault text-deep hover:bg-transparent hover:text-fault;
+  }
+  .field {
+    @apply w-full border-2 border-trace bg-deep px-4 py-3 text-lg text-silk placeholder:text-dim/60 focus:border-gold focus:outline-none;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, #e0b84e 0 12px, #07171a 12px 24px);
+  }
+  /* Registration ticks at two corners, like the marks on a printed board. */
+  .corners {
+    position: relative;
+  }
+  .corners::before,
+  .corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #e0b84e;
+  }
+  .corners::before {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .corners::after {
+    right: 0;
+    bottom: 0;
+    border-left: 0;
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
